@@ -367,7 +367,8 @@ class CardActivity : AppCompatActivity() {
 
     /** Показывает, на какой вкладке окажется карточка. */
     private fun updateTabPreview() {
-        val bucket = readForm()?.schedule(LocalDate.now())?.bucket
+        val today = LocalDate.now()
+        val bucket = readForm()?.recalcStatus(today)?.schedule(today)?.bucket
         b.tvTab.text = getString(R.string.tab_of_card, bucketLabel(this, bucket))
     }
 

@@ -73,7 +73,8 @@ fun Reminder.effectiveExec(today: LocalDate): LocalDate? = when {
 fun Reminder.schedule(today: LocalDate): Schedule {
     val next = effectiveExec(today)
     val remind = next?.minusDays(remindDays.toLong())
-    val key = listOfNotNull(remind, next, endDate)
+    // «Просрочено» висит в «Сегодня» и наверху списка, пока пользователь не исполнит/не завершит событие.
+    val key = if (status == Status.OVERDUE) today else listOfNotNull(remind, next, endDate)
         .filter { !it.isBefore(today) }
         .minByOrNull { it.toEpochDay() }
 
